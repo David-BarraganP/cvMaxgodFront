@@ -37,7 +37,7 @@ const Cart = () => {
           <ShoppingBag className="mx-auto h-12 w-12 text-gray-400" />
           <h2 className="mt-4 text-3xl font-semibold text-ink">Tu carrito está vacío</h2>
           <p className="mt-2 text-gray-600">Explora el catálogo y aparta tus piezas favoritas.</p>
-          <button onClick={() => navigate('/')} className="mt-6 btn-primary">
+          <button onClick={() => navigate('/catalogo')} className="mt-6 btn-primary">
             Ver catálogo
           </button>
         </div>
@@ -125,7 +125,7 @@ const Cart = () => {
               Pagas y recoges tu pieza en nuestro local.
             </p>
 
-            <button onClick={() => navigate('/')} className="w-full btn-secondary mt-3">
+            <button onClick={() => navigate('/catalogo')} className="w-full btn-secondary mt-3">
               Seguir viendo
             </button>
           </div>
@@ -136,3 +136,4 @@ const Cart = () => {
 };
 
 export default Cart;
+

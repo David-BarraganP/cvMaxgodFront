@@ -1,8 +1,8 @@
-import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { ShoppingBag, User, LogOut, Menu, X } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
-import { useCart } from '../context/CartContext'
+import { useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { ShoppingBag, User, LogOut, Menu, X } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 
 // Estilo de los enlaces del menú: el activo lleva una línea amarilla
 const navLinkClass = ({ isActive }) =>
@@ -11,20 +11,21 @@ const navLinkClass = ({ isActive }) =>
   }`;
 
 const Navbar = () => {
-  const { user, isAuthenticated, logout } = useAuth()
-  const { getCartCount } = useCart()
-  const navigate = useNavigate()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const { user, isAuthenticated, logout } = useAuth();
+  const { getCartCount } = useCart();
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = () => {
     logout();
     closeMenu();
-    navigate('/login')
-  }
+    navigate('/login');
+  };
 
-  const cartCount = getCartCount()
+  const cartCount = getCartCount();
+  const isAdmin = isAuthenticated && user?.rol === 'admin';
 
   // Icono del carrito con el contador de piezas
   const CartLink = ({ onClick }) => (
@@ -46,11 +47,11 @@ const Navbar = () => {
   return (
     <>
       {/* Barra de aviso superior */}
-      <div className="bg-ink text-brand text-center text-[11px] font-medium uppercase tracking-[0.2em] py-2 px-4">
-        Compra en línea y recoge en nuestro local
+      <div className="print:hidden bg-ink text-brand text-center text-[11px] font-medium uppercase tracking-[0.2em] py-2 px-4">
+        Compra en línea · Recoge en el local
       </div>
 
-      <nav className="bg-white border-b border-sand sticky top-0 z-50">
+      <nav className="print:hidden bg-white border-b border-sand sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
@@ -64,9 +65,21 @@ const Navbar = () => {
 
             {/* Escritorio */}
             <div className="hidden md:flex items-center gap-8">
-              <NavLink to="/" end className={navLinkClass}>
+              <NavLink to="/catalogo" className={navLinkClass}>
                 Catálogo
               </NavLink>
+
+              {isAuthenticated && (
+                <NavLink to="/orders" className={navLinkClass}>
+                  Mis pedidos
+                </NavLink>
+              )}
+
+              {isAdmin && (
+                <NavLink to="/admin" className={navLinkClass}>
+                  Panel
+                </NavLink>
+              )}
 
               {isAuthenticated ? (
                 <>
@@ -118,12 +131,32 @@ const Navbar = () => {
         {menuOpen && (
           <div className="md:hidden border-t border-sand bg-white px-4 py-4 space-y-1">
             <Link
-              to="/"
+              to="/catalogo"
               onClick={closeMenu}
               className="block py-3 text-xs font-semibold uppercase tracking-[0.18em] text-gray-700"
             >
               Catálogo
             </Link>
+
+            {isAuthenticated && (
+              <Link
+                to="/orders"
+                onClick={closeMenu}
+                className="block py-3 text-xs font-semibold uppercase tracking-[0.18em] text-gray-700"
+              >
+                Mis pedidos
+              </Link>
+            )}
+
+            {isAdmin && (
+              <Link
+                to="/admin"
+                onClick={closeMenu}
+                className="block py-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark"
+              >
+                Panel de administración
+              </Link>
+            )}
 
             {isAuthenticated ? (
               <div className="flex items-center justify-between pt-3 mt-2 border-t border-sand">
@@ -157,7 +190,7 @@ const Navbar = () => {
         )}
       </nav>
     </>
-  )
+  );
 };
 
 export default Navbar;
