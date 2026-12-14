@@ -13,6 +13,12 @@ export const categoryService = {
     return response.data;
   },
 
+  // Cambiar el nombre de una categoría (requiere autenticación)
+  update: async (id, categoryData) => {
+    const response = await api.put(`/categories/${id}`, categoryData);
+    return response.data;
+  },
+
   // Eliminar una categoría (requiere autenticación)
   delete: async (id) => {
     const response = await api.delete(`/categories/${id}`);

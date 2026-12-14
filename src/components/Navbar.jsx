@@ -46,11 +46,6 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Barra de aviso superior */}
-      <div className="print:hidden bg-ink text-brand text-center text-[11px] font-medium uppercase tracking-[0.2em] py-2 px-4">
-        Compra en línea · Recoge en el local
-      </div>
-
       <nav className="print:hidden bg-white border-b border-sand sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
@@ -157,7 +152,7 @@ const Navbar = () => {
                 Panel de administración
               </Link>
             )}
-
+            
             {isAuthenticated ? (
               <div className="flex items-center justify-between pt-3 mt-2 border-t border-sand">
                 <span className="flex items-center gap-2 text-sm text-gray-700">

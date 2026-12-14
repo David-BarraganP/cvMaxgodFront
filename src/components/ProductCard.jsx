@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../utils/formatPrice';
 
-const PLACEHOLDER = 'https://placehold.co/600x600?text=Sin+imagen';
+const PLACEHOLDER = '/placeholder.svg';
 
 const ProductCard = ({ product }) => {
   const navigate = useNavigate();

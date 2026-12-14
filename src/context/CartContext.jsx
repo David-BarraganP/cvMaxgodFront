@@ -1,7 +1,8 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { cartService } from '../services/cartService';
 import { useAuth } from './AuthContext';
 import toast from 'react-hot-toast';
+
 const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
@@ -10,7 +11,7 @@ export const CartProvider = ({ children }) => {
   const { isAuthenticated } = useAuth();
 
   // Trae el carrito del servidor; si no hay sesión, lo deja vacío
-  const fetchCart = async () => {
+  const fetchCart = useCallback(async () => {
     if (!isAuthenticated) {
       setCartItems([]);
       return;
@@ -26,11 +27,11 @@ export const CartProvider = ({ children }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [isAuthenticated]);
 
   useEffect(() => {
     fetchCart();
-  }, [isAuthenticated]);
+  }, [fetchCart]);
 
   // Agrega una pieza única; el servidor avisa si ya no está disponible
   const addToCart = async (productId) => {
@@ -78,6 +79,8 @@ export const CartProvider = ({ children }) => {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };
 
+// El hook vive junto al proveedor a propósito (patrón habitual de Context)
+// eslint-disable-next-line react-refresh/only-export-components
 export const useCart = () => {
   const context = useContext(CartContext);
   if (!context) {

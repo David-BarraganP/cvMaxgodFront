@@ -1,5 +1,7 @@
 import { STORE, whatsappLink } from '../config/store';
 
+
+
 const Section = ({ title, children }) => (
   <section className="mt-10">
     <h2 className="text-3xl font-semibold text-ink">{title}</h2>

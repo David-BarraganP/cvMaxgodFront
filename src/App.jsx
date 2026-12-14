@@ -14,6 +14,7 @@ import AdminLayout from './components/admin/AdminLayout';
 import AdminHome from './pages/admin/AdminHome';
 import AdminOrders from './pages/admin/AdminOrders';
 import AdminProducts from './pages/admin/AdminProducts';
+import ProductForm from './pages/admin/ProductForm';
 import AdminCategories from './pages/admin/AdminCategories';
 import ProductDetail from './pages/ProductDetail';
 import Login from './pages/Login';
@@ -21,6 +22,7 @@ import Register from './pages/Register';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import Orders from './pages/Orders';
+import WhatsAppButton from './components/WhatsAppButton';
 
 function App() {
   return (
@@ -72,10 +74,13 @@ function App() {
                 <Route index element={<AdminHome />} />
                 <Route path="orders" element={<AdminOrders />} />
                 <Route path="products" element={<AdminProducts />} />
+                <Route path="products/new" element={<ProductForm />} />
+                <Route path="products/:id/edit" element={<ProductForm />} />
                 <Route path="categories" element={<AdminCategories />} />
               </Route>
             </Routes>
             <Footer />
+            <WhatsAppButton /> 
             <Toaster
               position="top-right"
               toastOptions={{

@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import Loader from '../components/Loader';
 import { formatPrice } from '../utils/formatPrice';
 
-const PLACEHOLDER = 'https://placehold.co/800x800?text=Sin+imagen';
+const PLACEHOLDER = '/placeholder.svg';
 const CONDITION_LABELS = { new: 'Nueva', used: 'Usada' };
 
 const capitalize = (text) => (text ? text.charAt(0).toUpperCase() + text.slice(1) : text);

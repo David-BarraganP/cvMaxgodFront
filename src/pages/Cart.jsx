@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext';
 import Loader from '../components/Loader';
 import { formatPrice } from '../utils/formatPrice';
 
-const PLACEHOLDER = 'https://placehold.co/200x200?text=Sin+imagen';
+const PLACEHOLDER = '/placeholder.svg';
 
 const Cart = () => {
   const navigate = useNavigate();

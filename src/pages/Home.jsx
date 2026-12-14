@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
 import { STORE, whatsappLink } from '../config/store';
 
+
 const STEPS = [
   { icon: Search, title: 'Elige tu pieza', text: 'Cada joya es única: si está disponible, es tuya.' },
   { icon: ShoppingBag, title: 'Haz tu pedido', text: 'Reservamos la pieza y te damos un código de retiro.' },
@@ -34,8 +35,12 @@ const Home = () => {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-ink text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+      <section className="text-white">
+        <img src="/opi.jpg" className='absolute inset-0 w-full h-full' />
+        {/* <!-- Capa oscura para mejorar contraste --> */}
+    <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center relative">
+        {/* <div className="relative z-10 flex flex-col items-center justify-center h-full text-white px-4"> */}
           <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-brand">Joyería y compraventa</p>
           <h1 className="mt-5 text-5xl sm:text-7xl font-semibold leading-[1.05]">
             Piezas únicas en oro,<br className="hidden sm:block" /> para toda la vida
